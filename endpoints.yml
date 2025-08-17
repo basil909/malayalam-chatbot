@@ -1,0 +1,18 @@
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+
+rasa:
+  url: "http://localhost:5008"
+
+tracker_store:
+  type: SQL
+  dialect: sqlite
+  db: "rasa.db"
+
+event_broker:
+  type: SQL
+  dialect: sqlite
+  db: "events.db"
+
+lock_store:
+  type: "in_memory"

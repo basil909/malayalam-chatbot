@@ -1,0 +1,57 @@
+{
+  "greetings": [
+    {
+      "question": "How do you say 'Hello' in Malayalam?",
+      "options": ["നമസ്കാരം", "സുപ്രഭാതം", "വിട", "നന്ദി"],
+      "correct_answer": "നമസ്കാരം",
+      "explanation": "നമസ്കാരം (Namaskaram) is the most common way to say hello in Malayalam.",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does 'എങ്ങനെയുണ്ട്?' mean?",
+      "options": ["Hello", "How are you?", "Goodbye", "Thank you"],
+      "correct_answer": "How are you?",
+      "explanation": "എങ്ങനെയുണ്ട്? (Enganeund?) means 'How are you?' in Malayalam.",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which greeting is used specifically in the morning?",
+      "options": ["നമസ്കാരം", "സുപ്രഭാതം", "ശുഭരാത്രി", "വിട"],
+      "correct_answer": "സുപ്രഭാതം",
+      "explanation": "സുപ്രഭാതം (Suprabhatham) means 'Good morning' and is used until around 10 AM.",
+      "difficulty": "medium"
+    }
+  ],
+  "basics": [
+    {
+      "question": "How do you say 'Thank you' in Malayalam?",
+      "options": ["ദയവായി", "നന്ദി", "ക്ഷമിക്കണം", "അതെ"],
+      "correct_answer": "നന്ദി",
+      "explanation": "നന്ദി (Nandi) means 'Thank you' in Malayalam.",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does 'ഇല്ല' mean?",
+      "options": ["Yes", "No", "Maybe", "Please"],
+      "correct_answer": "No",
+      "explanation": "ഇല്ല (Illa) means 'No' in Malayalam.",
+      "difficulty": "easy"
+    }
+  ],
+  "numbers": [
+    {
+      "question": "How do you say 'Five' in Malayalam?",
+      "options": ["മൂന്ന്", "നാല്", "അഞ്ച്", "ആറ്"],
+      "correct_answer": "അഞ്ച്",
+      "explanation": "അഞ്ച് (Anchu) means 'Five' in Malayalam.",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What number is 'രണ്ട്'?",
+      "options": ["One", "Two", "Three", "Four"],
+      "correct_answer": "Two",
+      "explanation": "രണ്ട് (Randu) means 'Two' in Malayalam.",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+version: "3.1"
+
+stories:
+  # Direct learn_malayalam flow
+  - story: learn_malayalam_direct_flow
+    steps:
+      - intent: learn_malayalam
+      - action: menu_form
+      - active_loop: menu_form
+      - slot_was_set:
+          - requested_slot: menu_choice
+      - slot_was_set:
+          - menu_choice: "1"
+      - active_loop: null
+      - action: action_lesson_content
+
+  # 1) Greeting → show menu
+  - story: complete_greeting_flow
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - action: utter_bot_capabilities
+      - action: menu_form
+      - active_loop: menu_form
+      - slot_was_set:
+          - requested_slot: menu_choice
+      - slot_was_set:
+          - menu_choice: "1"
+      - active_loop: null
+      - action: action_lesson_content
+
+  # 2) Direct menu activation (covers `inform` intent)
+  - story: direct_menu_flow
+    steps:
+      - intent: inform
+      - action: menu_form
+      - active_loop: menu_form
+      - slot_was_set:
+          - requested_slot: menu_choice
+      - slot_was_set:
+          - menu_choice: "1"
+      - active_loop: null
+      - action: action_lesson_content
+
+  # 3) Menu form completions (1–8)
+  - story: menu_form_completion_lesson
+    steps:
+      - active_loop: menu_form
+      - slot_was_set:
+        - requested_slot: menu_choice
+      - slot_was_set:
+        - menu_choice: "1"
+      - active_loop: null
+      - action: action_lesson_content
+
+  - story: menu_form_completion_quiz
+    steps:
+      - active_loop: menu_form
+      - slot_was_set:
+        - requested_slot: menu_choice
+      - slot_was_set:
+        - menu_choice: "2"
+      - active_loop: null
+      - action: action_quiz_vocabulary
+
+  - story: menu_form_completion_progress
+    steps:
+      - active_loop: menu_form
+      - slot_was_set:
+        - requested_slot: menu_choice
+      - slot_was_set:
+        - menu_choice: "3"
+      - active_loop: null
+      - action: action_show_progress
+
+  - story: menu_form_completion_translate
+    steps:
+      - active_loop: menu_form
+      - slot_was_set:
+        - requested_slot: menu_choice
+      - slot_was_set:
+        - menu_choice: "4"
+      - active_loop: null
+      - action: action_translate
+
+  - story: menu_form_completion_fill_blank
+    steps:
+      - active_loop: menu_form
+      - slot_was_set:
+        - requested_slot: menu_choice
+      - slot_was_set:
+        - menu_choice: "6"
+      - active_loop: null
+      - action: action_fill_blank_exercise
+
+  - story: menu_form_completion_pronunciation
+    steps:
+      - active_loop: menu_form
+      - slot_was_set:
+        - requested_slot: menu_choice
+      - slot_was_set:
+        - menu_choice: "7"
+      - active_loop: null
+      - action: action_practice_pronunciation
+
+  - story: menu_form_completion_role_play
+    steps:
+      - active_loop: menu_form
+      - slot_was_set:
+        - requested_slot: menu_choice
+      - slot_was_set:
+        - menu_choice: "8"
+      - active_loop: null
+      - action: action_start_role_play
+
+  # 4) Direct "shortcut" flows
+  - story: direct_lesson_flow
+    steps:
+      - intent: start_lesson
+      - action: action_lesson_content
+
+  - story: direct_quiz_flow
+    steps:
+      - intent: take_quiz
+      - action: action_quiz_vocabulary
+
+  - story: direct_quiz_answer_flow
+    steps:
+      - intent: quiz_answer
+      - action: action_check_quiz_answer
+      - action: utter_quiz_result
+
+  - story: direct_translation_flow
+    steps:
+      - intent: translate
+      - action: action_translate
+      - intent: provide_text
+      - action: action_translate
+
+  - story: direct_pronunciation_flow
+    steps:
+      - intent: practice_pronunciation
+      - action: action_practice_pronunciation
+      - intent: provide_text
+      - action: action_practice_pronunciation
+
+  - story: direct_role_play_flow
+    steps:
+      - intent: start_role_play
+      - action: action_start_role_play
+      - intent: provide_text
+      - action: action_start_role_play
+
+  - story: quiz_intent_flow
+    steps:
+      - intent: quiz
+      - action: action_quiz_vocabulary
+
+  - story: teach_phrase_flow
+    steps:
+      - intent: teach_phrase
+      - action: action_teach_phrase
+
+  # 5) Language switching mid-flow
+  - story: switch_to_malayalam_flow
+    steps:
+      - intent: switch_to_malayalam
+      - action: action_switch_language
+      - slot_was_set:
+        - preferred_language: malayalam
+      - action: utter_switch_to_malayalam
+      - action: utter_bot_capabilities
+      - action: menu_form
+      - active_loop: menu_form
+
+  - story: switch_to_english_flow
+    steps:
+      - intent: switch_to_english
+      - action: action_switch_language
+      - slot_was_set:
+        - preferred_language: english
+      - action: utter_switch_to_english
+      - action: utter_bot_capabilities
+      - action: menu_form
+      - active_loop: menu_form
+
+  # 6) Cultural learning
+  - story: cultural_question_flow
+    steps:
+      - intent: cultural_questions
+      - action: utter_ask_cultural_topic
+
+  - story: ask_cultural_topic_flow
+    steps:
+      - intent: ask_cultural_topic
+      - action: action_provide_cultural_info
+
+  - story: cultural_info_flow
+    steps:
+      - intent: cultural_info
+      - action: action_provide_cultural_info
+
+  # 7) Time & weather
+  - story: time_query_flow
+    steps:
+      - intent: get_time
+      - action: action_get_time
+      - action: utter_time_response
+
+  - story: direct_time_flow
+    steps:
+      - intent: time
+      - action: action_get_time
+      - action: utter_time_response
+
+  - story: weather_flow
+    steps:
+      - intent: weather
+      - action: utter_weather_response
+
+  - story: weather_response_flow
+    steps:
+      - intent: weather_response
+      - action: utter_weather_response
+
+  # 8) Chat with LLM
+  - story: chat_with_llm_flow
+    steps:
+      - intent: chat_with_llm
+      - action: action_chat_with_free_llm
+
+  - story: chat_flow
+    steps:
+      - intent: chat
+      - action: action_chat_with_free_llm
+
+  # 9) Bot info & help
+  - story: bot_challenge_flow
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot
+
+  # 10) Mood & encouragement
+  - story: mood_great_flow
+    steps:
+      - intent: mood_great
+      - action: utter_happy
+
+  - story: mood_unhappy_flow
+    steps:
+      - intent: mood_unhappy
+      - action: utter_cheer_up
+
+  - story: encourage_learning_flow
+    steps:
+      - intent: encourage_learning
+      - action: utter_encourage_learning
+
+  # 11) Fallbacks & clarifications
+  - story: error_handling_flow
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+
+  - story: handle_error_flow
+    steps:
+      - intent: handle_error
+      - action: action_handle_error
+
+  - story: rephrase_flow
+    steps:
+      - intent: rephrase
+      - action: utter_ask_clarification
+
+  - story: did_that_help_flow
+    steps:
+      - intent: did_that_help
+      - action: utter_did_that_help
+
+  - story: llm_fallback_flow
+    steps:
+      - intent: llm_fallback
+      - action: action_llm_fallback
+
+  # 12) Progress & revision
+  - story: direct_progress_flow
+    steps:
+      - intent: show_progress
+      - action: action_show_progress
+
+  - story: lesson_progress_flow
+    steps:
+      - intent: lesson_progress
+      - action: utter_lesson_progress
+
+  - story: next_lesson_flow
+    steps:
+      - intent: next_lesson
+      - action: utter_ask_next_lesson
+      - intent: affirm
+      - action: action_lesson_content
+
+  - story: request_revision_flow
+    steps:
+      - intent: request_revision
+      - action: action_lesson_content
+
+  - story: request_examples_flow
+    steps:
+      - intent: request_examples
+      - action: action_show_examples
+      - action: utter_did_that_help
+
+  - story: show_more_flow
+    steps:
+      - intent: show_more
+      - action: utter_show_examples
+
+  # 13) Fill-blank intros & exercises
+  - story: fill_blank_intro_flow
+    steps:
+      - intent: fill_blank_intro
+      - action: utter_fill_blank_intro
+
+  - story: fill_blank_flow
+    steps:
+      - intent: fill_blank
+      - action: action_fill_blank_exercise
+
+  # 14) Pronunciation feedback
+  - story: pronunciation_feedback_flow
+    steps:
+      - intent: pronunciation_feedback
+      - action: utter_pronunciation_feedback
+
+  # 15) Role-play intro
+  - story: role_play_intro_flow
+    steps:
+      - intent: role_play_intro
+      - action: utter_role_play_intro
+
+  # 16) Answer-with-LLM fallback
+  - story: answer_question_flow
+    steps:
+      - intent: answer_question
+      - action: action_llm_fallback
+
+  # 17) Goodbye / Session end
+  - story: end_session_flow
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: session_interruption_handling
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+      - intent: start_lesson
+      - action: action_lesson_content
+
+  # ———————— STUB STORIES FOR "UNUSED" INTENTS ————————
+
+  # help intent
+  - story: help_flow
+    steps:
+      - intent: help
+      - action: utter_bot_capabilities
+      - action: utter_ask_menu_choice
+
+  # deny intent (basic negative response)
+  - story: deny_flow
+    steps:
+      - intent: deny
+      - action: utter_default
+
+  # more_info intent (user wants elaboration)
+  - story: more_info_flow
+    steps:
+      - intent: more_info
+      - action: utter_show_examples
+
+  # time_response intent (LLM gave you time-of-day)
+  - story: time_response_flow
+    steps:
+      - intent: time_response
+      - action: utter_time_response
+
+  # translate_with_llm intent (fallback translation)
+  - story: translate_with_llm_flow
+    steps:
+      - intent: translate_with_llm
+      - action: action_llm_fallback

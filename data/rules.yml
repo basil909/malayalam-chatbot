@@ -1,0 +1,81 @@
+version: "3.1"
+
+rules:
+  - rule: Activate menu form
+    steps:
+    - intent: learn_malayalam
+    - action: menu_form
+    - active_loop: menu_form
+    - slot_was_set:
+        - requested_slot: menu_choice
+
+  - rule: Submit menu form
+    condition:
+    - active_loop: menu_form
+    - slot_was_set:
+        - menu_choice: null
+    steps:
+    - action: menu_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_listen
+
+  - rule: Handle quiz answer
+    condition:
+      - active_loop: action_quiz_vocabulary
+    steps:
+    - intent: quiz_answer
+    - action: action_check_quiz_answer
+    - action: utter_quiz_result
+    - action: action_listen
+
+  - rule: Handle translation request
+    steps:
+    - intent: translate
+    - action: action_translate
+    - action: action_listen
+
+  - rule: Handle pronunciation practice
+    steps:
+    - intent: practice_pronunciation
+    - action: action_practice_pronunciation
+    - action: action_listen
+
+  - rule: Handle fill in the blank
+    steps:
+    - intent: fill_blank_exercise
+    - action: action_fill_blank_exercise
+    - action: action_listen
+
+  - rule: Handle role play
+    steps:
+    - intent: start_role_play
+    - action: action_start_role_play
+    - action: action_listen
+
+  - rule: Handle goodbye
+    steps:
+    - intent: goodbye
+    - action: utter_goodbye
+    - action: action_listen
+
+  - rule: Handle out of scope
+    steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - action: action_listen
+
+  - rule: Handle bot capabilities
+    steps:
+    - intent: bot_capabilities
+    - action: utter_bot_capabilities
+    - action: action_listen
+
+  - rule: Handle language switch request
+    condition:
+      - active_loop: null
+    steps:
+      - intent: switch_language
+      - action: action_switch_language
+      - action: utter_switch_to_malayalam

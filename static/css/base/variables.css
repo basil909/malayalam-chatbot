@@ -1,0 +1,101 @@
+/* Base Theme Variables */
+:root {
+  /* Colors */
+  --bg-dark: #1e1e2f;
+  --bg-light: #ffffff;
+  --text-dark: #e0e0e0;
+  --text-light: #333333;
+  --bot-bg-dark: #2a2a33;
+  --bot-bg-light: #f1f1f1;
+  --user-bg-dark: #2b4c6f;
+  --user-bg-light: #d1e7ff;
+  --primary: #0061f2;
+  --secondary: #00c6ff;
+  
+  /* Spacing & Sizing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --sidebar-width: 260px;
+  
+  /* Typography */
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --line-height-base: 1.5;
+  
+  /* Effects */
+  --radius-sm: 0.25rem;
+  --radius-base: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-base: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+  --shadow-dark: 0 8px 24px rgba(0,0,0,0.4);
+  
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+  
+  /* Z-index layers */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-modal: 1030;
+  --z-popover: 1040;
+  --z-tooltip: 1050;
+  
+  /* Opacity levels */
+  --opacity-hover: 0.8;
+  --opacity-disabled: 0.5;
+  --opacity-overlay: 0.75;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+  --gradient-header: linear-gradient(135deg, var(--primary), #0052cc);
+  
+  /* Border */
+  --border-color: rgba(255,255,255,0.1);
+  --border-width: 1px;
+}
+
+/* Theme-specific variables */
+html[data-theme="dark"] {
+  --bg: var(--bg-dark);
+  --text: var(--text-dark);
+  --bot-bg: var(--bot-bg-dark);
+  --user-bg: var(--user-bg-dark);
+  --shadow: var(--shadow-dark);
+  --input-bg: rgba(255,255,255,0.05);
+  --hover-bg: rgba(255,255,255,0.1);
+  --active-bg: rgba(255,255,255,0.2);
+}
+
+html[data-theme="light"] {
+  --bg: var(--bg-light);
+  --text: var(--text-light);
+  --bot-bg: var(--bot-bg-light);
+  --user-bg: var(--user-bg-light);
+  --shadow: var(--shadow-base);
+  --input-bg: rgba(0,0,0,0.05);
+  --hover-bg: rgba(0,0,0,0.1);
+  --active-bg: rgba(0,0,0,0.2);
+}
+
+/* System preference detection */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+  }
+} 

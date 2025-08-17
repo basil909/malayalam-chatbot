@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VAKYAM AI - Master Malayalam with AI</title>
+  
+  <!-- Preload fonts -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;700&display=swap" as="style">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- Base --- */
+    :root {
+      --primary: #0061f2;
+      --secondary: #00c6ff;
+      --success: #10b981;
+      --bg-dark: #1e1e2f;
+      --text-dark: #e0e0e0;
+      --card-bg: rgba(255,255,255,0.05);
+      --radius: 1rem;
+      --transition: all 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- Container --- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- Email Capture --- */
+    .email-capture {
+      margin: -6rem auto 6rem;  /* Increased negative top margin to pull it up more */
+      max-width: 500px;
+      padding: 3rem;
+      background: linear-gradient(to bottom right, rgba(0,97,242,0.1), rgba(0,198,255,0.1));
+      border-radius: var(--radius);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden;
+      position: relative;  /* Add back for background gradient */
+    }
+
+    .email-capture::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      opacity: 0.05;
+      z-index: -1;
+    }
+
+    .email-capture h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #fff, #e0e0e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .email-capture p {
+      color: #ccc;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .email-form {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .email-input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-dark);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .email-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0,97,242,0.1);
+    }
+
+    .email-submit {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: var(--radius);
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .email-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,97,242,0.3);
+    }
+
+    .email-submit:active {
+      transform: translateY(0);
+    }
+
+    /* --- Feature Grid --- */
+    .features {
+      position: relative;
+      padding: 8rem 0;
+      background: none;
+      margin-top: -2rem;
+    }
+
+    .features::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to bottom, var(--bg-dark), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .features .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      opacity: 1;
+      transform: none;
+    }
+
+    .section-header.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-size: 4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* --- Logo --- */
+    .logo {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0061f2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    /* --- Language Toggle --- */
+    .lang-toggle {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .lang-toggle:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* --- Animated Background --- */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(circle at center, rgba(0,97,242,0.1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    /* --- Background Letters --- */
+    .background-letters {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: -2;
+      overflow: hidden;
+      opacity: 0.25;
+    }
+
+    .letter {
+      position: absolute;
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      font-weight: 700;
+      color: var(--text-dark);
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+
+    .letter.size-1 { font-size: 2rem; }
+    .letter.size-2 { font-size: 3rem; }
+    .letter.size-3 { font-size: 4rem; }
+
+    @keyframes float {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 0.2; }
+      50%  { transform: translate(10px, 10px) rotate(3deg); opacity: 0.25; }
+      100% { transform: translate(-10px, -10px) rotate(-3deg); opacity: 0.2; }
+    }
+
+    .letter:hover {
+      opacity: 0.3 !important;
+      transform: scale(1.1) !important;
+    }
+
+    html[data-theme="light"] .letter {
+      color: var(--text-light);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    /* --- Centered Container --- */
+    .entry {
+      position: relative;
+      text-align: center;
+      max-width: 800px;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    /* --- Typography --- */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin: 0 0 1.5rem;
+      line-height: 1.2;
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    h1 .highlight {
+      color: #0061f2;
+      position: relative;
+      display: inline-block;
+    }
+
+    h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0.2em;
+      left: 0;
+      right: 0;
+      height: 0.2em;
+      background: rgba(0,97,242,0.3);
+      z-index: -1;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #ccc;
+      margin-bottom: 3rem;
+      animation: fadeInUp 1s ease-out both;
+      animation-delay: 0.2s;
+    }
+
+    /* --- Benefits List --- */
+    .benefits {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      animation: fadeInUp 1s ease-out both;
+      animation-delay: 0.4s;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+
+    .benefit-icon {
+      font-size: 1.5rem;
+    }
+
+    /* --- CTA Buttons --- */
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      animation: fadeInUp 1s ease-out both;
+      animation-delay: 0.6s;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #0061f2;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0052cc;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,97,242,0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* --- Trust Indicators --- */
+    .trust-indicators {
+      margin-top: 4rem;
+      animation: fadeInUp 1s ease-out both;
+      animation-delay: 0.8s;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .stars {
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+
+    .rating-text {
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+
+    .privacy-note {
+      color: #888;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0.8;
+        transform: translateY(10px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    /* --- Responsive Design --- */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .benefits {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .cta-group {
+        flex-direction: column;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .section-subtitle {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* --- Scroll Animation --- */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      color: rgba(255,255,255,0.6);
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    }
+
+    .scroll-indicator:hover {
+      opacity: 0.8;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+      40% { transform: translateY(-10px) translateX(-50%); }
+      60% { transform: translateY(-5px) translateX(-50%); }
+    }
+
+    .faq {
+      position: relative;
+      padding: 8rem 0;
+      background: none;
+      margin-bottom: 6rem;
+    }
+
+    .faq .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .faq .section-title {
+      font-size: 4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .faq .section-subtitle {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 4rem;
+      line-height: 1.6;
+    }
+
+    .faq-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: rgba(30, 34, 51, 0.5) !important;
+      border-radius: 12px !important;
+      border: none !important;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    .faq-item:hover {
+      background: rgba(30, 34, 51, 0.7) !important;
+    }
+
+    .faq-question {
+      padding: 1.5rem 2rem;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-toggle {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #fff;
+      opacity: 0.8;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      font-size: 1.1rem;
+      padding: 0 2rem;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      opacity: 1;
+      padding: 0 2rem 1.5rem 2rem;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    /* Update Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .feature-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      position: relative;
+      z-index: 1;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: inline-block;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.2) rotate(8deg);
+      color: var(--secondary);
+    }
+
+    .feature-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover .feature-title {
+      transform: scale(1.05);
+    }
+
+    .feature-description {
+      color: #ccc;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+      transition: all 0.4s ease;
+    }
+
+    .feature-card:hover .feature-description {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* --- Sticky Navigation --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(30, 30, 47, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transform: translateY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .navbar.hidden {
+      transform: translateY(-100%);
+    }
+
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-logo span:last-child {
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .lang-toggle-nav {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .lang-toggle-nav:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background: var(--text-dark);
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(30, 30, 47, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .nav-links.active {
+        transform: translateX(0);
+      }
+    }
+
+    /* Update hero section to account for navbar height */
+    .hero {
+      padding-top: 72px;
+    }
+
+    /* --- Testimonials Section --- */
+    .testimonials {
+      padding: 8rem 0;
+      position: relative;
+    }
+
+    .testimonials::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to bottom, var(--bg-dark), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .testimonial-meta {
+      flex: 1;
+    }
+
+    .testimonial-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-dark);
+    }
+
+    .testimonial-location {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin: 0;
+    }
+
+    .testimonial-rating {
+      color: #ffd700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-quote {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    @media (max-width: 768px) {
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- Footer --- */
+    .site-footer {
+      background: rgba(30, 30, 47, 0.95);
+      padding: 6rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span:last-child {
+      color: white;
+    }
+
+    .footer-description {
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .footer-section h3 {
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .copyright {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer-section:first-child {
+        text-align: center;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+    }
+
+    /* Add scroll padding to account for fixed navbar */
+    html {
+      scroll-padding-top: 80px; /* Adjust this value based on your navbar height */
+      scroll-behavior: smooth;
+    }
+
+    /* Ensure sections have sufficient padding */
+    #features, #faq, #testimonials, #contact {
+      padding-top: 80px;
+      margin-top: -80px;
+    }
+  </style>
+</head>
+<body>
+  <div class="particles"></div>
+  
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-logo">
+        <span data-i18n="nav.logo.prefix">VAKYAM</span> <span data-i18n="nav.logo.suffix">AI</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero" data-i18n="nav.home">Home</a></li>
+        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li>
+          <button class="lang-toggle-nav" aria-label="Toggle language" data-i18n="nav.langToggle">
+            മലയാളം
+          </button>
+        </li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+  
+  <div class="background-letters">
+    <div class="letter size-3" style="top: 10%; left: 15%;">അ</div>
+    <div class="letter size-2" style="top: 25%; left: 40%;">ഇ</div>
+    <div class="letter size-1" style="top: 50%; left: 20%;">ഉ</div>
+    <div class="letter size-3" style="top: 70%; left: 60%;">ക</div>
+    <div class="letter size-2" style="top: 35%; left: 80%;">ച</div>
+    <div class="letter size-1" style="top: 80%; left: 30%;">ത</div>
+    <div class="letter size-3" style="top: 60%; left: 10%;">പ</div>
+    <div class="letter size-2" style="top: 15%; left: 70%;">മ</div>
+    <div class="letter size-1" style="top: 45%; left: 55%;">ന</div>
+    <div class="letter size-2" style="top: 90%; left: 85%;">ര</div>
+    <div class="letter size-2" style="top: 20%; left: 25%;">ല</div>
+    <div class="letter size-3" style="top: 40%; left: 75%;">വ</div>
+    <div class="letter size-1" style="top: 65%; left: 45%;">ശ</div>
+    <div class="letter size-2" style="top: 30%; left: 60%;">ഷ</div>
+    <div class="letter size-3" style="top: 55%; left: 35%;">സ</div>
+    <div class="letter size-1" style="top: 75%; left: 65%;">ഹ</div>
+    <div class="letter size-2" style="top: 85%; left: 15%;">ള</div>
+    <div class="letter size-3" style="top: 25%; left: 85%;">ഴ</div>
+    <div class="letter size-1" style="top: 45%; left: 10%;">റ</div>
+    <div class="letter size-2" style="top: 70%; left: 90%;">ഞ</div>
+  </div>
+  
+  <div class="logo">
+    <span data-i18n="nav.logo.prefix">VAKYAM</span> <span data-i18n="nav.logo.suffix">AI</span>
+  </div>
+
+  <button class="lang-toggle" aria-label="Toggle language" data-i18n="nav.langToggle">
+    മലയാളം
+  </button>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>
+        <span data-i18n="hero.title.line1">Master <span class="highlight">Malayalam</span> with</span><br>
+        <span data-i18n="hero.title.line2"><span class="highlight">VAKYAM AI</span></span>
+      </h1>
+      <h2 data-i18n="hero.subtitle">
+        Experience natural conversations in Malayalam with our AI-powered chatbot
+      </h2>
+      <div class="cta-group">
+        <a href="{{ url_for('chat') }}" class="btn-primary" data-i18n="hero.cta.primary">Start Chatting</a>
+        <a href="#demo" class="btn-secondary" data-i18n="hero.cta.secondary">Learn More</a>
+      </div>
+    </div>
+    <div class="scroll-indicator" onclick="document.querySelector('.features').scrollIntoView({behavior: 'smooth'})">↓</div>
+  </section>
+
+  <section id="features" class="features container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="features.title">Key Features</h2>
+      <p class="section-subtitle" data-i18n="features.natural.desc">Advanced AI that understands context and nuances in Malayalam</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3 class="feature-title" data-i18n="features.natural">Natural Language Understanding</h3>
+        <p class="feature-description" data-i18n="features.natural.desc">Advanced AI that understands context and nuances in Malayalam</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3 class="feature-title" data-i18n="features.learn">Continuous Learning</h3>
+        <p class="feature-description" data-i18n="features.learn.desc">Improves with every conversation to provide better responses</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎮</div>
+        <h3 class="feature-title" data-i18n="features.available">24/7 Availability</h3>
+        <p class="feature-description" data-i18n="features.available.desc">Chat anytime, anywhere with instant responses</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title" data-i18n="features.secure">Secure & Private</h3>
+        <p class="feature-description" data-i18n="features.secure.desc">Your conversations are encrypted and private</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="testimonials.title">What Our Learners Say</h2>
+      <p class="section-subtitle" data-i18n="testimonials.subtitle">Real stories from people learning Malayalam with VAKYAM AI</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <img src="{{ url_for('static', filename='images/testimonial1.jpg') }}" alt="Basil" class="testimonial-avatar">
+          <div class="testimonial-meta">
+            <h3 class="testimonial-name">Basil.</h3>
+            <p class="testimonial-location">Bangalore, India</p>
+          </div>
+        </div>
+        <div class="testimonial-rating">★★★★★</div>
+        <blockquote class="testimonial-quote" data-i18n="testimonials.quote1">
+          "I went from zero Malayalam to holding basic conversations in just 2 months! The AI adapts to my learning style perfectly."
+        </blockquote>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <img src="{{ url_for('static', filename='images/testimonial2.jpg') }}" alt="Muneeb" class="testimonial-avatar">
+          <div class="testimonial-meta">
+            <h3 class="testimonial-name">Muneeb.</h3>
+            <p class="testimonial-location">New York, USA</p>
+          </div>
+        </div>
+        <div class="testimonial-rating">★★★★★</div>
+        <blockquote class="testimonial-quote" data-i18n="testimonials.quote2">
+          "The instant feedback and natural conversations make learning Malayalam actually fun. Best language learning tool I've used!"
+        </blockquote>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <img src="{{ url_for('static', filename='images/testimonial3.jpg') }}" alt="Shreyas" class="testimonial-avatar">
+          <div class="testimonial-meta">
+            <h3 class="testimonial-name">Shreyas.</h3>
+            <p class="testimonial-location">Dubai, UAE</p>
+          </div>
+        </div>
+        <div class="testimonial-rating">★★★★½</div>
+        <blockquote class="testimonial-quote" data-i18n="testimonials.quote3">
+          "As a heritage learner, VAKYAM AI helped me reconnect with my roots. Now I can chat with my grandparents in Malayalam!"
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+      <p class="section-subtitle" data-i18n="faq.sub">Everything you need to know about learning Malayalam with VAKYAM AI</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span data-i18n="faq.q1">How accurate is the Malayalam translation?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-i18n="faq.a1">
+          Our AI is trained on extensive Malayalam text data and provides highly accurate translations and responses.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span data-i18n="faq.q2">Can I use this for business purposes?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-i18n="faq.a2">
+          Yes, we offer business solutions with additional features and customization options.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span data-i18n="faq.q3">Is my data safe?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-i18n="faq.a3">
+          We use industry-standard encryption and never share your conversations with third parties.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="email-capture container">
+    <h3 data-i18n="email.title">Get Started Today</h3>
+    <p data-i18n="email.desc">Sign up to receive our "Essential Malayalam Greetings" guide + daily practice tips!</p>
+    <form class="email-form" id="emailForm">
+      <input type="email" class="email-input" data-i18n-placeholder="email.placeholder" placeholder="Enter your email..." required>
+      <button type="submit" class="email-submit" data-i18n="email.button">Get Free Guide</button>
+    </form>
+  </section>
+
+  <!-- Add after the email-capture section and before the closing body tag -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-content container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <span data-i18n="nav.logo.prefix">VAKYAM</span> <span data-i18n="nav.logo.suffix">AI</span>
+          </div>
+          <p class="footer-description" data-i18n="footer.description">
+            Experience the future of language learning with our AI-powered Malayalam chatbot.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+  </div>
+        </div>
+        <div class="footer-section">
+          <h3 data-i18n="footer.product">Product</h3>
+          <ul class="footer-links">
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 data-i18n="footer.company">Company</h3>
+          <ul class="footer-links">
+            <li><a href="#" data-i18n="footer.about">About Us</a></li>
+            <li><a href="#" data-i18n="footer.careers">Careers</a></li>
+            <li><a href="#" data-i18n="footer.blog">Blog</a></li>
+            <li><a href="#" data-i18n="footer.press">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 data-i18n="footer.legal">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+            <li><a href="#" data-i18n="footer.cookies">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright" data-i18n="footer.copyright">© 2024 VAKYAM AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Define translations
+    const translations = {
+      en: {
+        'nav.logo.prefix': 'VAKYAM',
+        'nav.logo.suffix': 'AI',
+        'nav.langToggle': 'മലയാളം',
+        'nav.home': 'ഹോം',
+        'nav.features': 'സവിശേഷതകൾ',
+        'nav.faq': 'സംശയങ്ങൾ',
+        'nav.contact': 'ബന്ധപ്പെടുക',
+        'hero.title.line1': 'Master <span class="highlight">Malayalam</span> with',
+        'hero.title.line2': '<span class="highlight">VAKYAM AI</span>',
+        'hero.subtitle': 'Experience natural conversations in Malayalam with our AI-powered chatbot',
+        'hero.cta.primary': 'Start Chatting',
+        'hero.cta.secondary': 'Learn More',
+        'features.title': 'പ്രധാന സവിശേഷതകൾ',
+        'features.natural': 'സ്വാഭാവിക ഭാഷാ ധാരണ',
+        'features.natural.desc': 'മലയാളത്തിലെ സന്ദർഭവും സൂക്ഷ്മതകളും മനസ്സിലാക്കുന്ന വികസിത AI',
+        'features.learn': 'തുടർച്ചയായ പഠനം',
+        'features.learn.desc': 'മികച്ച പ്രതികരണങ്ങൾ നൽകാൻ ഓരോ സംഭാഷണത്തിലൂടെയും മെച്ചപ്പെടുന്നു',
+        'features.available': '24/7 ലഭ്യത',
+        'features.available.desc': 'എവിടെ നിന്നും എപ്പോൾ വേണമെങ്കിലും ഉടൻ പ്രതികരണങ്ങളോടെ ചാറ്റ് ചെയ്യാം',
+        'features.secure': 'സുരക്ഷിതവും സ്വകാര്യവും',
+        'features.secure.desc': 'നിങ്ങളുടെ സംഭാഷണങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്തതും സ്വകാര്യവുമാണ്',
+        'faq.title': 'സാധാരണ ചോദ്യങ്ങൾ',
+        'faq.q1': 'മലയാള വിവർത്തനം എത്ര കൃത്യമാണ്?',
+        'faq.a1': 'ഞങ്ങളുടെ AI വിപുലമായ മലയാള ടെക്സ്റ്റ് ഡാറ്റയിൽ പരിശീലിപ്പിച്ചതാണ്, അതിനാൽ ഏറ്റവും കൃത്യമായ വിവർത്തനങ്ങളും പ്രതികരണങ്ങളും നൽകുന്നു.',
+        'faq.q2': 'ബിസിനസ് ആവശ്യങ്ങൾക്ക് ഇത് ഉപയോഗിക്കാൻ കഴിയുമോ?',
+        'faq.a2': 'അതെ, കൂടുതൽ സവിശേഷതകളും ഇഷ്ടാനുസൃത ഓപ്ഷനുകളും ഉള്ള ബിസിനസ് പരിഹാരങ്ങൾ ഞങ്ങൾ വാഗ്ദാനം ചെയ്യുന്നു.',
+        'faq.q3': 'എന്റെ ഡാറ്റ സുരക്ഷിതമാണോ?',
+        'faq.a3': 'ഞങ്ങൾ വ്യവസായ നിലവാരമുള്ള എൻക്രിപ്ഷൻ ഉപയോഗിക്കുന്നു, നിങ്ങളുടെ സംഭാഷണങ്ങൾ മൂന്നാം കക്ഷികളുമായി പങ്കിടുന്നില്ല.',
+        'email.title': 'ഇന്ന് തന്നെ തുടങ്ങൂ',
+        'email.desc': 'ഞങ്ങളുടെ "അടിസ്ഥാന മലയാള അഭിവാദ്യങ്ങൾ" ഗൈഡും ദൈനംദിന പരിശീലന നുറുങ്ങുകളും സ്വീകരിക്കാൻ സൈൻ അപ്പ് ചെയ്യൂ!',
+        'email.placeholder': 'നിങ്ങളുടെ ഇമെയിൽ നൽകുക...',
+        'email.button': 'സൗജന്യ ഗൈഡ് നേടൂ',
+        'testimonials.title': 'ഞങ്ങളുടെ പഠിതാക്കൾ പറയുന്നത്',
+        'testimonials.subtitle': 'വാക്യം AI ഉപയോഗിച്ച് മലയാളം പഠിക്കുന്നവരുടെ യഥാർത്ഥ അനുഭവങ്ങൾ',
+        'testimonials.quote1': 'രണ്ട് മാസം കൊണ്ട് പൂജ്യത്തിൽ നിന്ന് അടിസ്ഥാന സംഭാഷണങ്ങൾ നടത്താൻ കഴിഞ്ഞു! AI എന്റെ പഠന രീതിക്ക് അനുയോജ്യമായി മാറുന്നു.',
+        'testimonials.quote2': 'ഉടനടി ലഭിക്കുന്ന ഫീഡ്ബാക്കും സ്വാഭാവിക സംഭാഷണങ്ങളും മലയാളം പഠനം യഥാർത്ഥത്തിൽ രസകരമാക്കുന്നു. ഞാൻ ഉപയോഗിച്ച ഏറ്റവും മികച്ച ഭാഷാ പഠന ഉപകരണം!',
+        'testimonials.quote3': 'ഒരു പൈതൃക പഠിതാവ് എന്ന നിലയിൽ, എന്റെ വേരുകളുമായി വീണ്ടും ബന്ധപ്പെടാൻ വാക്യം AI സഹായിച്ചു. ഇപ്പോൾ എനിക്ക് മുത്തശ്ശി-മുത്തശ്ശന്മാരുമായി മലയാളത്തിൽ സംസാരിക്കാൻ കഴിയും!',
+        'footer.description': 'Experience the future of language learning with our AI-powered Malayalam chatbot.',
+        'footer.product': 'Product',
+        'footer.company': 'Company',
+        'footer.legal': 'Legal',
+        'footer.about': 'About Us',
+        'footer.careers': 'Careers',
+        'footer.blog': 'Blog',
+        'footer.press': 'Press',
+        'footer.privacy': 'Privacy Policy',
+        'footer.terms': 'Terms of Service',
+        'footer.cookies': 'Cookie Policy',
+        'footer.copyright': '© 2024 VAKYAM AI. All rights reserved.'
+      },
+      ml: {
+        'nav.logo.prefix': 'വാക്യം',
+        'nav.logo.suffix': 'AI',
+        'nav.langToggle': 'English',
+        'nav.home': 'ഹോം',
+        'nav.features': 'സവിശേഷതകൾ',
+        'nav.faq': 'സംശയങ്ങൾ',
+        'nav.contact': 'ബന്ധപ്പെടുക',
+        'hero.title.line1': '<span class="highlight">മലയാളം</span> പഠിക്കാൻ',
+        'hero.title.line2': '<span class="highlight">വാക്യം AI</span> സഹായിക്കും',
+        'hero.subtitle': 'ഞങ്ങളുടെ AI പവർ ചെയ്ത ചാറ്റ്ബോട്ടുമായി മലയാളത്തിൽ സ്വാഭാവിക സംഭാഷണങ്ങൾ നടത്തൂ',
+        'hero.cta.primary': 'ചാറ്റ് തുടങ്ങൂ',
+        'hero.cta.secondary': 'കൂടുതൽ അറിയുക',
+        'features.title': 'പ്രധാന സവിശേഷതകൾ',
+        'features.natural': 'സ്വാഭാവിക ഭാഷാ ധാരണ',
+        'features.natural.desc': 'മലയാളത്തിലെ സന്ദർഭവും സൂക്ഷ്മതകളും മനസ്സിലാക്കുന്ന വികസിത AI',
+        'features.learn': 'തുടർച്ചയായ പഠനം',
+        'features.learn.desc': 'മികച്ച പ്രതികരണങ്ങൾ നൽകാൻ ഓരോ സംഭാഷണത്തിലൂടെയും മെച്ചപ്പെടുന്നു',
+        'features.available': '24/7 ലഭ്യത',
+        'features.available.desc': 'എവിടെ നിന്നും എപ്പോൾ വേണമെങ്കിലും ഉടൻ പ്രതികരണങ്ങളോടെ ചാറ്റ് ചെയ്യാം',
+        'features.secure': 'സുരക്ഷിതവും സ്വകാര്യവും',
+        'features.secure.desc': 'നിങ്ങളുടെ സംഭാഷണങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്തതും സ്വകാര്യവുമാണ്',
+        'faq.title': 'സാധാരണ ചോദ്യങ്ങൾ',
+        'faq.q1': 'മലയാള വിവർത്തനം എത്ര കൃത്യമാണ്?',
+        'faq.a1': 'ഞങ്ങളുടെ AI വിപുലമായ മലയാള ടെക്സ്റ്റ് ഡാറ്റയിൽ പരിശീലിപ്പിച്ചതാണ്, അതിനാൽ ഏറ്റവും കൃത്യമായ വിവർത്തനങ്ങളും പ്രതികരണങ്ങളും നൽകുന്നു.',
+        'faq.q2': 'ബിസിനസ് ആവശ്യങ്ങൾക്ക് ഇത് ഉപയോഗിക്കാൻ കഴിയുമോ?',
+        'faq.a2': 'അതെ, കൂടുതൽ സവിശേഷതകളും ഇഷ്ടാനുസൃത ഓപ്ഷനുകളും ഉള്ള ബിസിനസ് പരിഹാരങ്ങൾ ഞങ്ങൾ വാഗ്ദാനം ചെയ്യുന്നു.',
+        'faq.q3': 'എന്റെ ഡാറ്റ സുരക്ഷിതമാണോ?',
+        'faq.a3': 'ഞങ്ങൾ വ്യവസായ നിലവാരമുള്ള എൻക്രിപ്ഷൻ ഉപയോഗിക്കുന്നു, നിങ്ങളുടെ സംഭാഷണങ്ങൾ മൂന്നാം കക്ഷികളുമായി പങ്കിടുന്നില്ല.',
+        'email.title': 'ഇന്ന് തന്നെ തുടങ്ങൂ',
+        'email.desc': 'ഞങ്ങളുടെ "അടിസ്ഥാന മലയാള അഭിവാദ്യങ്ങൾ" ഗൈഡും ദൈനംദിന പരിശീലന നുറുങ്ങുകളും സ്വീകരിക്കാൻ സൈൻ അപ്പ് ചെയ്യൂ!',
+        'email.placeholder': 'നിങ്ങളുടെ ഇമെയിൽ നൽകുക...',
+        'email.button': 'സൗജന്യ ഗൈഡ് നേടൂ',
+        'testimonials.title': 'ഞങ്ങളുടെ പഠിതാക്കൾ പറയുന്നത്',
+        'testimonials.subtitle': 'വാക്യം AI ഉപയോഗിച്ച് മലയാളം പഠിക്കുന്നവരുടെ യഥാർത്ഥ അനുഭവങ്ങൾ',
+        'testimonials.quote1': 'രണ്ട് മാസം കൊണ്ട് പൂജ്യത്തിൽ നിന്ന് അടിസ്ഥാന സംഭാഷണങ്ങൾ നടത്താൻ കഴിഞ്ഞു! AI എന്റെ പഠന രീതിക്ക് അനുയോജ്യമായി മാറുന്നു.',
+        'testimonials.quote2': 'ഉടനടി ലഭിക്കുന്ന ഫീഡ്ബാക്കും സ്വാഭാവിക സംഭാഷണങ്ങളും മലയാളം പഠനം യഥാർത്ഥത്തിൽ രസകരമാക്കുന്നു. ഞാൻ ഉപയോഗിച്ച ഏറ്റവും മികച്ച ഭാഷാ പഠന ഉപകരണം!',
+        'testimonials.quote3': 'ഒരു പൈതൃക പഠിതാവ് എന്ന നിലയിൽ, എന്റെ വേരുകളുമായി വീണ്ടും ബന്ധപ്പെടാൻ വാക്യം AI സഹായിച്ചു. ഇപ്പോൾ എനിക്ക് മുത്തശ്ശി-മുത്തശ്ശന്മാരുമായി മലയാളത്തിൽ സംസാരിക്കാൻ കഴിയും!',
+        'footer.description': 'ഞങ്ങളുടെ AI പവർ ചെയ്ത മലയാളം ചാറ്റ്ബോട്ടുമായി ഭാഷാ പഠനത്തിന്റെ ഭാവി അനുഭവിക്കൂ.',
+        'footer.product': 'ഉൽപ്പന്നം',
+        'footer.company': 'കമ്പനി',
+        'footer.legal': 'നിയമപരം',
+        'footer.about': 'ഞങ്ങളെക്കുറിച്ച്',
+        'footer.careers': 'തൊഴിലവസരങ്ങൾ',
+        'footer.blog': 'ബ്ലോഗ്',
+        'footer.press': 'പത്രക്കുറിപ്പ്',
+        'footer.privacy': 'സ്വകാര്യതാ നയം',
+        'footer.terms': 'സേവന നിബന്ധനകൾ',
+        'footer.cookies': 'കുക്കി നയം',
+        'footer.copyright': '© 2024 വാക്യം AI. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.'
+      }
+    };
+
+    // Language toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get the current language from localStorage or default to 'en'
+      const currentLang = localStorage.getItem('preferredLanguage') || 'en';
+      document.documentElement.lang = currentLang;
+      
+      // Initial translation
+      updatePageContent(currentLang);
+      
+      // Set up language toggle button
+      const langToggleBtn = document.querySelector('[data-translate="nav.langToggle"]');
+      if (langToggleBtn) {
+        langToggleBtn.textContent = translations[currentLang]['nav.langToggle'];
+        langToggleBtn.addEventListener('click', function() {
+          const newLang = currentLang === 'en' ? 'ml' : 'en';
+          localStorage.setItem('preferredLanguage', newLang);
+          document.documentElement.lang = newLang;
+          updatePageContent(newLang);
+          window.location.reload(); // Reload to ensure all dynamic content is updated
+        });
+      }
+    });
+
+    function updatePageContent(locale) {
+      // Update all elements with data-translate attribute
+      document.querySelectorAll('[data-translate]').forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[locale] && translations[locale][key]) {
+          // Check if the content contains HTML
+          if (translations[locale][key].includes('<')) {
+            element.innerHTML = translations[locale][key];
+          } else {
+            element.textContent = translations[locale][key];
+          }
+        }
+      });
+
+      // Update placeholders for inputs
+      document.querySelectorAll('[data-translate-placeholder]').forEach(element => {
+        const key = element.getAttribute('data-translate-placeholder');
+        if (translations[locale] && translations[locale][key]) {
+          element.placeholder = translations[locale][key];
+        }
+      });
+    }
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        // Close all FAQ items
+        document.querySelectorAll('.faq-item').forEach(faqItem => {
+          faqItem.classList.remove('active');
+        });
+        
+        // Open clicked item if it wasn't active
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Email Form Handler
+    document.getElementById('emailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      
+      try {
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+        
+        // Here you would typically send this to your backend
+        // await fetch('/api/subscribe', {
+        //   method: 'POST',
+        //   body: JSON.stringify({ email }),
+        //   headers: { 'Content-Type': 'application/json' }
+        // });
+        
+        submitBtn.textContent = 'Success! ✓';
+        setTimeout(() => {
+          submitBtn.textContent = 'Get Free Guide';
+          submitBtn.disabled = false;
+        }, 3000);
+      } catch (error) {
+        submitBtn.textContent = 'Try Again';
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Scroll animation for sections
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all section headers
+    document.querySelectorAll('.section-header').forEach(section => {
+      observer.observe(section);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Update the intersection observer initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      // Immediately show all section headers
+      document.querySelectorAll('.section-header').forEach(section => {
+        section.classList.add('visible');
+      });
+
+      // Optional: Keep the observer for scroll-triggered animations of other elements
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      // Observe other animated elements if needed
+      document.querySelectorAll('.animate-on-scroll').forEach(section => {
+        observer.observe(section);
+      });
+    });
+
+    // Sticky Navigation
+    let lastScroll = 0;
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll <= 0) {
+        navbar.classList.remove('hidden');
+        return;
+      }
+      
+      if (currentScroll > lastScroll && !navbar.classList.contains('hidden')) {
+        // Scrolling down
+        navbar.classList.add('hidden');
+      } else if (currentScroll < lastScroll && navbar.classList.contains('hidden')) {
+        // Scrolling up
+        navbar.classList.remove('hidden');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Mobile Navigation Toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      document.body.classList.toggle('nav-open');
+    });
+
+    // Close mobile nav when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      });
+    });
+
+    // Update translations object with new nav items
+    translations.en['nav.testimonials'] = 'Testimonials';
+    translations.en['nav.faq'] = 'FAQ';
+    translations.ml['nav.testimonials'] = 'അനുഭവസാക്ഷ്യങ്ങൾ';
+    translations.ml['nav.faq'] = 'സംശയങ്ങൾ';
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+{
+  "greetings": {
+    "english": {
+      "title": "Malayalam Greetings",
+      "phrases": [
+        {
+          "english": "Hello",
+          "malayalam": "നമസ്കാരം",
+          "pronunciation": "nuh-muh-skah-rahm",
+          "usage": "General greeting used any time of day"
+        },
+        {
+          "english": "Good morning",
+          "malayalam": "സുപ്രഭാതം",
+          "pronunciation": "soo-pruh-bhaa-tham",
+          "usage": "Used until around 10 AM"
+        },
+        {
+          "english": "How are you?",
+          "malayalam": "എങ്ങനെയുണ്ട്?",
+          "pronunciation": "eng-ga-ne-yund",
+          "usage": "Casual way to ask about someone's wellbeing"
+        },
+        {
+          "english": "I'm fine",
+          "malayalam": "ഞാൻ സുഖമാണ്",
+          "pronunciation": "njan su-kha-maan",
+          "usage": "Standard response to 'How are you?'"
+        }
+      ],
+      "cultural_note": "In Kerala, people often greet with a slight head nod and joined palms (namaste gesture).",
+      "practice_tips": [
+        "Practice the pronunciation slowly at first",
+        "Try using these greetings with Malayalam speakers",
+        "Notice how the tone can convey respect and warmth"
+      ]
+    },
+    "malayalam": {
+      "title": "മലയാളം അഭിവാദനങ്ങൾ",
+      "phrases": [
+        {
+          "english": "Hello",
+          "malayalam": "നമസ്കാരം",
+          "pronunciation": "nuh-muh-skah-rahm",
+          "usage": "ദിവസത്തിലെ ഏത് സമയത്തും ഉപയോഗിക്കാവുന്ന പൊതു അഭിവാദനം"
+        },
+        {
+          "english": "Good morning",
+          "malayalam": "സുപ്രഭാതം",
+          "pronunciation": "soo-pruh-bhaa-tham",
+          "usage": "രാവിലെ 10 മണി വരെ ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "english": "How are you?",
+          "malayalam": "എങ്ങനെയുണ്ട്?",
+          "pronunciation": "eng-ga-ne-yund",
+          "usage": "ആരുടെയെങ്കിലും സുഖാവസ്ഥ അറിയാനുള്ള സാധാരണ ചോദ്യം"
+        },
+        {
+          "english": "I'm fine",
+          "malayalam": "ഞാൻ സുഖമാണ്",
+          "pronunciation": "njan su-kha-maan",
+          "usage": "'എങ്ങനെയുണ്ട്?' എന്ന ചോദ്യത്തിനുള്ള സാധാരണ മറുപടി"
+        }
+      ],
+      "cultural_note": "കേരളത്തിൽ ആളുകൾ തലയാട്ടിയും കൈകൾ കൂപ്പിയും (നമസ്തേ ആംഗ്യം) അഭിവാദ്യം ചെയ്യാറുണ്ട്.",
+      "practice_tips": [
+        "ആദ്യം പതുക്കെ ഉച്ചരിക്കാൻ ശ്രമിക്കുക",
+        "മലയാളം സംസാരിക്കുന്നവരോട് ഈ അഭിവാദനങ്ങൾ ഉപയോഗിക്കാൻ ശ്രമിക്കുക",
+        "സ്വരത്തിലൂടെ ബഹുമാനവും സ്നേഹവും പ്രകടിപ്പിക്കാൻ ശ്രദ്ധിക്കുക"
+      ]
+    }
+  },
+  "basics": {
+    "english": {
+      "title": "Basic Malayalam Words",
+      "phrases": [
+        {
+          "english": "Thank you",
+          "malayalam": "നന്ദി",
+          "pronunciation": "nun-di",
+          "usage": "Express gratitude"
+        },
+        {
+          "english": "Please",
+          "malayalam": "ദയവായി",
+          "pronunciation": "da-ya-va-yi",
+          "usage": "Make polite requests"
+        },
+        {
+          "english": "Yes",
+          "malayalam": "അതെ",
+          "pronunciation": "a-the",
+          "usage": "Affirmative response"
+        },
+        {
+          "english": "No",
+          "malayalam": "ഇല്ല",
+          "pronunciation": "il-la",
+          "usage": "Negative response"
+        },
+        {
+          "english": "Excuse me",
+          "malayalam": "ക്ഷമിക്കണം",
+          "pronunciation": "ksha-mik-ka-nam",
+          "usage": "Get attention or apologize"
+        }
+      ],
+      "cultural_note": "Saying 'നന്ദി' (nandi) with a smile and slight bow shows respect and gratitude.",
+      "practice_tips": [
+        "Use these words in daily conversations",
+        "Pay attention to the context when using 'ക്ഷമിക്കണം'",
+        "Practice the pronunciation of 'ക്ഷ' sound"
+      ]
+    }
+  },
+  "numbers": {
+    "english": {
+      "title": "Malayalam Numbers (1-10)",
+      "phrases": [
+        {
+          "english": "One",
+          "malayalam": "ഒന്ന്",
+          "pronunciation": "on-nu",
+          "usage": "Cardinal number 1"
+        },
+        {
+          "english": "Two",
+          "malayalam": "രണ്ട്",
+          "pronunciation": "ran-du",
+          "usage": "Cardinal number 2"
+        },
+        {
+          "english": "Three",
+          "malayalam": "മൂന്ന്",
+          "pronunciation": "moon-nu",
+          "usage": "Cardinal number 3"
+        },
+        {
+          "english": "Four",
+          "malayalam": "നാല്",
+          "pronunciation": "naal",
+          "usage": "Cardinal number 4"
+        },
+        {
+          "english": "Five",
+          "malayalam": "അഞ്ച്",
+          "pronunciation": "an-chu",
+          "usage": "Cardinal number 5"
+        }
+      ],
+      "cultural_note": "Malayalam numbers are used in daily counting, shopping, and telling time.",
+      "practice_tips": [
+        "Practice counting from 1 to 10 daily",
+        "Use numbers when shopping or asking for quantities",
+        "Learn the pattern for higher numbers"
+      ]
+    }
+  }
+}

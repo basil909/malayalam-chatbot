@@ -1,0 +1,489 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_capabilities
+  - learn_malayalam
+  - inform
+  - quiz_answer
+  - show_progress
+  - translate
+  - practice_pronunciation
+  - fill_blank_exercise
+  - start_role_play
+  - provide_text
+  - out_of_scope
+  - start_lesson
+  - take_quiz
+  - cultural_questions
+  - rephrase
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - quiz
+  - answer_question
+  - show_more
+  - teach_phrase
+  - time
+  - more_info
+  - next_lesson
+  - request_examples
+  - request_revision
+  - switch_to_malayalam
+  - switch_to_english
+  - chat
+  - chat_with_llm
+  - fill_blank
+  - get_time
+  - handle_error
+  - llm_fallback
+  - switch_language
+  - translate_with_llm
+  - weather
+  - pronunciation_feedback
+  - lesson_progress
+  - cultural_info
+  - ask_cultural_topic
+  - weather_response
+  - time_response
+  - fill_blank_intro
+  - role_play_intro
+  - encourage_learning
+  - did_that_help
+  - help
+
+entities:
+  - menu_option
+  - language
+  - topic
+  - text_to_translate
+  - quiz_answer
+  - pronunciation_text
+  - fill_blank_answer
+  - role_play_response
+  - preferred_language
+  - proficiency_level
+  - location
+  - cultural_topic
+  - current_time
+  - pronunciation_accuracy
+  - lessons_completed
+  - quiz_score
+  - quiz_correct
+  - quiz_correct_answer
+  - lesson_topic
+  - exercise_type
+  - difficulty_level
+  - user_input
+  - feedback_type
+  - role_play_active
+
+regex:
+  menu_option: "[1-8]"
+  language: ["en", "English", "ml", "Malayalam"]
+
+synonyms:
+  "1": ["one", "option one", "first", "option 1", "teach me malayalam", "start lesson", "begin lesson", "teach me"]
+  "2": ["two", "option two", "second", "option 2", "quiz me on vocabulary", "take a quiz", "quiz me", "test me"]
+  "3": ["three", "option three", "third", "option 3", "show my progress", "progress", "track progress"]
+  "4": ["four", "option four", "fourth", "option 4", "translate", "translate this", "translation"]
+  "5": ["five", "option five", "fifth", "option 5", "multi-choice quizzes", "multiple choice", "mcq"]
+  "6": ["six", "option six", "sixth", "option 6", "fill-in-the-blank exercises", "fill in the blank", "fill blank"]
+  "7": ["seven", "option seven", "seventh", "option 7", "pronunciation practice", "pronunciation", "speak"]
+  "8": ["eight", "option eight", "eighth", "option 8", "role-play conversations", "role play", "conversation"]
+
+responses:
+  utter_greet:
+    - text: "ഹലോ! (Hello!) I'm your Malayalam learning assistant. How can I help you today?"
+
+  utter_goodbye:
+    - text: "വിട! (Goodbye!) Have a great day!"
+
+  utter_bot_capabilities:
+    - text: |
+        I can help you learn Malayalam! Here's what I can do:
+
+        1. Teach you Malayalam lessons
+        2. Quiz you on vocabulary
+        3. Track your progress
+        4. Translate between English and Malayalam
+        5. Multi-choice quizzes
+        6. Fill-in-the-blank exercises
+        7. Pronunciation practice
+        8. Role-play conversations
+
+        You can type the number or the option you want to try!
+
+  utter_ask_practice:
+    - text: "Would you like to practice what you've learned?"
+
+  utter_quiz_result:
+    - text: "Here's your quiz result..."
+
+  utter_progress:
+    - text: "Here's your learning progress..."
+
+  utter_ask_next_lesson:
+    - text: "Would you like to continue to the next lesson?"
+
+  utter_default:
+    - text: "I'm sorry, I didn't understand that. Could you please rephrase?"
+
+  utter_switch_to_malayalam:
+    - text: "Switching to Malayalam. നമസ്കാരം!"
+
+  utter_switch_to_english:
+    - text: "Switching to English. Hello!"
+
+  utter_iamabot:
+    - text: "I am a bot, powered by Rasa."
+
+  utter_happy:
+    - text: "Great! Keep up the good work!"
+
+  utter_cheer_up:
+    - text: "Don't worry, practice makes perfect!"
+
+  utter_did_that_help:
+    - text: "Did that help?"
+
+  utter_cultural_info:
+    - text: "Here's some interesting cultural information..."
+
+  utter_ask_cultural_topic:
+    - text: |
+        Could you tell me what about Kerala you'd like to know?
+        Options: festivals, cuisine, art, or history.
+
+  utter_weather_response:
+    - text: "The weather is {weather}"
+
+  utter_time_response:
+    - text: "The current time is {time}"
+
+  utter_pronunciation_feedback:
+    - text: "That's good pronunciation! Keep practicing."
+
+  utter_lesson_progress:
+    - text: "You're making good progress!"
+
+  utter_out_of_scope:
+    - text: "I'm not sure how to help with that."
+
+  utter_ask_clarification:
+    - text: "Could you please clarify what you mean?"
+
+  utter_show_examples:
+    - text: "Here are some examples..."
+
+  utter_encourage_learning:
+    - text: "You're doing great! Keep learning!"
+
+  utter_fill_blank_intro:
+    - text: "Fill in the blank with the correct word..."
+
+  utter_role_play_intro:
+    - text: "Let's practice with a role-play conversation..."
+
+  utter_ask_menu_choice:
+    - text: "Please select an option (1-8):"
+      buttons:
+      - title: "1. Lesson Content"
+        payload: '/inform{"menu_option": "1"}'
+      - title: "2. Quiz"
+        payload: '/inform{"menu_option": "2"}'
+      - title: "3. Progress"
+        payload: '/inform{"menu_option": "3"}'
+      - title: "4. Translation"
+        payload: '/inform{"menu_option": "4"}'
+      - title: "6. Fill in the Blank"
+        payload: '/inform{"menu_option": "6"}'
+      - title: "7. Pronunciation Practice"
+        payload: '/inform{"menu_option": "7"}'
+      - title: "8. Role Play"
+        payload: '/inform{"menu_option": "8"}'
+
+slots:
+  menu_option:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: menu_option
+  language:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: language
+  topic:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: topic
+  text_to_translate:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: text_to_translate
+  quiz_answer:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: quiz_answer
+  pronunciation_text:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: pronunciation_text
+  fill_blank_answer:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: fill_blank_answer
+  quiz_question:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+  quiz_options:
+    type: list
+    influence_conversation: true
+    mappings:
+    - type: custom
+  role_play_response:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: role_play_response
+  preferred_language:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: preferred_language
+  current_lesson:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+  lessons_completed:
+    type: list
+    mappings:
+    - type: custom
+    influence_conversation: true
+  quiz_score:
+    type: float
+    min_value: 0.0
+    max_value: 100.0
+    mappings:
+    - type: custom
+    influence_conversation: true
+  total_quiz_score:
+    type: float
+    min_value: 0.0
+    mappings:
+    - type: custom
+    influence_conversation: true
+  questions_attempted:
+    type: float
+    min_value: 0.0
+    mappings:
+    - type: custom
+    influence_conversation: true
+  proficiency_level:
+    type: categorical
+    values:
+    - beginner
+    - intermediate
+    - advanced
+    mappings:
+    - type: custom
+    influence_conversation: true
+  quiz_correct:
+    type: bool
+    mappings:
+    - type: custom
+    influence_conversation: true
+  quiz_correct_answer:
+    type: text
+    mappings:
+    - type: custom
+    influence_conversation: true
+  exercise_type:
+    type: categorical
+    values:
+    - quiz
+    - fill_blank
+    - role_play
+    - pronunciation
+    mappings:
+    - type: from_entity
+      entity: exercise_type
+    influence_conversation: true
+  difficulty_level:
+    type: categorical
+    values:
+    - easy
+    - medium
+    - hard
+    mappings:
+    - type: from_entity
+      entity: difficulty_level
+    influence_conversation: true
+  user_sentiment:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+  translation:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: text_to_translate
+      intent: translate
+    - type: from_entity
+      entity: text_to_translate
+      intent: provide_text
+  cultural_topic:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+  current_topic:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: topic
+  pronunciation_accuracy:
+    type: float
+    initial_value: 0.0
+    influence_conversation: true
+    mappings:
+    - type: custom
+
+  location:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+
+  words:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  examples:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  notes:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  last_translation:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  lesson_topic:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  user_input:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+
+  feedback_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  role_play_active:
+    type: bool
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  requested_slot:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_text
+  menu_choice:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: menu_option
+
+forms:
+  menu_form:
+    required_slots:
+    - menu_choice
+
+actions:
+  - action_mpt_chat
+  - action_translate
+  - action_teach_phrase
+  - action_switch_language
+  - action_get_time
+  - action_handle_error
+  - action_llm_fallback
+  - action_chat_with_free_llm
+  - action_free_translate
+  - action_practice_pronunciation
+  - action_check_answer
+  - action_track_progress
+  - action_show_examples
+  - action_lesson_content
+  - action_quiz_vocabulary
+  - action_check_quiz_answer
+  - action_show_progress
+  - action_fill_blank_exercise
+  - action_start_role_play
+  - action_check_weather
+  - action_provide_cultural_info
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+rules:
+  - rule: Handle out of scope questions with clarification
+    steps:
+      - intent: out_of_scope
+      - action: utter_encourage_learning
+      - action: utter_ask_clarification
+
+  - rule: Handle request for examples
+    steps:
+      - intent: request_examples
+      - action: action_show_examples
+      - action: utter_did_that_help
+
+  - rule: Handle unclear questions
+    steps:
+      - intent: out_of_scope
+      - action: utter_ask_clarification

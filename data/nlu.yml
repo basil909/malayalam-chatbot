@@ -1,0 +1,880 @@
+version: "3.1"
+
+nlu:
+# Basic greetings
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - namaskaram
+    - namaste
+    - vanakkam
+    - നമസ്കാരം
+    - സുപ്രഭാതം
+    - ശുഭദിനം
+    - suprabhatham
+    - shubhadinam
+
+# Basic farewells
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+    - വിട
+    - പിന്നെ കാണാം
+    - ശുഭരാത്രി
+    - vitha
+    - pinne kaanam
+    - shubharathri
+
+# Quiz requests
+- intent: take_quiz
+  examples: |
+    - take a quiz
+    - start quiz
+    - test my knowledge
+    - Option 2: quiz me on vocabulary
+    - I want to take the quiz (2)
+    - start a vocab quiz
+    - ഇത്തവണ കോഷിക പരീക്ഷണം എടുക്കാം
+    - iththavana koshika pareekshanam edukkam
+
+# Translation requests
+- intent: translate
+  examples: |
+    - how do you say
+    - what's this in Malayalam
+    - translate to Malayalam
+    - English to Malayalam
+    - translate [hello](text_to_translate) to malayalam
+    - how to say [thank you](text_to_translate) in malayalam
+    - what is [good morning](text_to_translate) in malayalam
+    - meaning of [how are you](text_to_translate) in malayalam
+    - [നമസ്കാരം](text_to_translate) എന്നതിന്റെ അർത്ഥം എന്താണ്
+    - [ഹലോ](text_to_translate) എന്നത് ഇംഗ്ലീഷിൽ എങ്ങനെ പറയാം
+    - I want to translate
+    - translation option
+    - option 4: translation
+
+# Provide text for translation
+- intent: provide_text
+  examples: |
+    - here is the text
+    - I want to translate this
+    - please translate this text
+    - can you translate this
+    - ഇത് തർജ്ജമ ചെയ്യാമോ
+    - ഇതിന്റെ അർത്ഥം പറയാമോ
+
+# Cultural questions
+- intent: cultural_questions
+  examples: |
+    - tell me about Kerala culture
+    - explain Kerala traditions
+    - what are Malayalam customs
+    - tell me about Kerala festivals
+    - കേരള സംസ്കാരത്തെക്കുറിച്ച് പറയൂ
+    - മലയാള ആചാരങ്ങൾ എന്തെല്ലാം
+    - keralam samskaram
+    - malayala aachaarangal
+
+# Time queries
+- intent: get_time
+  examples: |
+    - what time is it
+    - current time
+    - tell me the time
+    - show me the time
+    - എന്ത് സമയം ആയി
+    - സമയം എത്ര ആയി
+    - samayam ethra aayi
+
+# Chat requests
+- intent: chat_with_llm
+  examples: |
+    - let's chat
+    - can we talk
+    - I want to practice conversation
+    - സംസാരിക്കാം
+    - ചാറ്റ് ചെയ്യാം
+    - samsaarikkaam
+    - chat cheyyaam
+
+# Progress tracking
+- intent: show_progress
+  examples: |
+    - show my progress
+    - how am I doing
+    - check my progress
+    - view my learning progress
+    - എന്റെ പുരോഗതി കാണിക്കൂ
+    - ഞാൻ എത്ര പഠിച്ചു
+    - ente purogathi kaanikku
+    - njaan ethra padichu
+
+# Menu options
+- intent: inform
+  examples: |
+    - [1](menu_option)
+    - [teach me malayalam](menu_option)
+    - [start lesson](menu_option)
+    - [2](menu_option)
+    - [quiz me on vocabulary](menu_option)
+    - [take a quiz](menu_option)
+    - [3](menu_option)
+    - [show my progress](menu_option)
+    - [track progress](menu_option)
+    - [4](menu_option)
+    - [translate this](menu_option)
+    - [translation](menu_option)
+    - [5](menu_option)
+    - [multi-choice quizzes](menu_option)
+    - [multiple choice](menu_option)
+    - [6](menu_option)
+    - [fill-in-the-blank exercises](menu_option)
+    - [fill blank](menu_option)
+    - [7](menu_option)
+    - [pronunciation practice](menu_option)
+    - [speak](menu_option)
+    - [8](menu_option)
+    - [role-play conversations](menu_option)
+    - [conversation](menu_option)
+    - ഒന്നാമത്തെ ഓപ്ഷൻ
+    - രണ്ടാമത്തെ ഓപ്ഷൻ
+    - മൂന്നാമത്തെ ഓപ്ഷൻ
+    - നാലാമത്തെ ഓപ്ഷൻ
+    - അഞ്ചാമത്തെ ഓപ്ഷൻ
+    - ആറാമത്തെ ഓപ്ഷൻ
+    - ഏഴാമത്തെ ഓപ്ഷൻ
+    - എട്ടാമത്തെ ഓപ്ഷൻ
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - option 1
+    - option 2
+    - option 3
+    - option 4
+    - option 5
+    - option 6
+    - option 7
+    - option 8
+    - first option
+    - second option
+    - third option
+    - fourth option
+    - fifth option
+    - sixth option
+    - seventh option
+    - eighth option
+
+# Help request
+- intent: help
+  examples: |
+    - help
+    - I need assistance
+    - can you help me
+    - how does this work
+    - സഹായം വേണം
+    - എങ്ങനെ ചെയ്യണം
+    - sahayam venam
+    - engane cheyyanam
+
+# Out of scope
+- intent: out_of_scope
+  examples: |
+    - I want to order food
+    - what is the weather like
+    - play music
+    - tell me a joke
+    - ഭക്ഷണം ഓർഡർ ചെയ്യണം
+    - കാലാവസ്ഥ എന്താണ്
+    - പാട്ട് കേൾക്കണം
+    - ഒരു തമാശ പറയൂ
+
+# Lesson start requests
+- intent: start_lesson
+  examples: |
+    - start lesson
+    - begin lesson
+    - let's start learning
+    - start teaching
+    - begin the lesson
+    - Option 1: start lesson
+    - Let's start lesson number one
+    - I choose 1 to begin learning
+    - start my first lesson
+    - പാഠം 1 തുടങ്ങും
+    - ആദ്യ പാഠം ആരംഭിക്കണം
+    - paatham 1 thudangum
+    - aadya paatham aarambhikkam
+
+# Fill in the blanks exercises
+- intent: fill_blank_exercise
+  examples: |
+    - fill in the blank exercise
+    - I want to do fill in the blanks
+    - give me a fill in the blank question
+    - fill in the gaps
+    - blank filling exercise
+    - Option 6: fill in the blanks
+    - give me a gap-fill activity
+    - practice filling blanks
+    - start fill in the blanks exercise
+    - ഇടംപൂരിപ്പിക്കൽ നടത്താം
+    - ശൂന്യസ്ഥാനം പൂരിപ്പിക്കാം
+    - idampoorippikkal nadaththam
+    - shoonyasthaanam poorippikkam
+
+# Role play conversations
+- intent: start_role_play
+  examples: |
+    - let's do role play
+    - start role play
+    - begin conversation practice
+    - practice dialogue
+    - role play exercise
+    - Option 8: start role play
+    - let's role-play ordering food
+    - start a role play conversation
+    - practice conversation
+    - ഭക്ഷണം ഓർഡർ ചെയ്യുന്നത് അഭ്യാസമായി ചെയ്യാം
+    - സംഭാഷണം പരിശീലിക്കാം
+    - bhakshanam order cheyyunnath abhyaasamaayi cheyyaam
+    - sambhaashanam parishilikkaam
+
+# Bot capabilities
+- intent: bot_capabilities
+  examples: |
+    - what can you do
+    - show me your capabilities
+    - how can you help me learn
+    - what features do you have
+    - നിനക്ക് എന്തെല്ലാം കഴിവുകൾ ഉണ്ട്
+    - നിനക്ക് എന്തെല്ലാം സൗകര്യങ്ങൾ ഉണ്ട്
+    - ninakku enthellam kazhivukal undo
+    - ninakku enthellam saukaryangal undo
+
+# Affirmative responses
+- intent: affirm
+  examples: |
+    - yes
+    - y
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+    - അതെ
+    - ശരി
+    - തീർച്ചയായും
+    - നിശ്ചയമായും
+    - athe
+    - shari
+    - theerchayayum
+    - nishchayamayum
+
+# Negative responses
+- intent: deny
+  examples: |
+    - no
+    - n
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+    - absolutely not
+    - അല്ല
+    - വേണ്ട
+    - ഇല്ല
+    - തീരെ വേണ്ട
+    - alla
+    - venda
+    - illa
+    - theere venda
+
+# Positive mood expressions
+- intent: mood_great
+  examples: |
+    - perfect
+    - great
+    - amazing
+    - feeling like a king
+    - wonderful
+    - I am feeling very good
+    - I am great
+    - I am amazing
+    - I am going to save the world
+    - super stoked
+    - extremely good
+    - so so perfect
+    - so good
+    - so perfect
+    - നല്ലത്
+    - സന്തോഷം
+    - സുപ്പർ
+
+# Negative mood expressions
+- intent: mood_unhappy
+  examples: |
+    - my day was horrible
+    - I am sad
+    - I don't feel very well
+    - I am disappointed
+    - super sad
+    - I'm so sad
+    - sad
+    - very sad
+    - unhappy
+    - not good
+    - not very good
+    - extremely sad
+    - so saad
+    - so sad
+    - ദുഃഖം
+    - സങ്കടം
+    - മോശം
+
+# Bot identity questions
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    - am I talking to a bot?
+    - am I talking to a human?
+    - നീ ഒരു റോബോട്ട് ആണോ
+    - നീ മനുഷ്യൻ ആണോ
+
+# Learn Malayalam requests
+- intent: learn_malayalam
+  examples: |
+    - teach me malayalam
+    - i want to learn malayalam
+    - start teaching malayalam
+    - begin malayalam lessons
+    - help me learn malayalam
+    - i want to study malayalam
+    - teach me the malayalam language
+    - start malayalam course
+    - begin learning malayalam
+    - മലയാളം പഠിക്കാൻ ആഗ്രഹിക്കുന്നു
+    - മലയാളം പഠിക്കണം
+    - malayalam padikkam
+    - malayalam padikkam
+
+# Language switch requests
+- intent: switch_to_malayalam
+  examples: |
+    - Switch to Malayalam
+    - Change language to Malayalam
+    - I want to continue in Malayalam
+    - Malayalam please
+    - Use Malayalam
+    - മലയാളത്തിലേക്ക് മാറ്റുക
+    - മലയാളത്തിൽ സംസാരിക്കൂ
+    - മലയാളം ആക്കൂ
+    - മലയാളത്തിൽ തുടരാം
+    - മലയാളത്തിൽ പറയൂ
+    - മലയാളം വേണം
+
+- intent: switch_to_english
+  examples: |
+    - Switch to English
+    - Change language to English
+    - I want to continue in English
+    - English please
+    - Use English
+    - Speak in English
+    - Continue in English
+    - Change to English
+    - English mode
+    - English language
+    - Please speak English
+
+- intent: weather
+  examples: |
+    - what's the weather like
+    - how's the weather
+    - weather forecast
+    - is it going to rain
+    - ഇന്നത്തെ കാലാവസ്ഥ
+    - മഴ പെയ്യുമോ?
+    - ഇന്ന് ചൂട് കൂടുതലാണോ?
+    - കാലാവസ്ഥ എങ്ങനെയുണ്ട്?
+    - ഇന്നത്തെ താപനില
+    - weather now
+    - current temperature
+    - will it rain today?
+    - [Kochi](location) weather
+    - how's the weather in [Thiruvananthapuram](location)
+    - കൊച്ചിയിലെ കാലാവസ്ഥ എങ്ങനെ?
+
+- intent: time
+  examples: |
+    - what time is it
+    - current time
+    - tell me the time
+    - സമയം എത്രയായി?
+    - ഇപ്പോൾ എത്ര മണി?
+    - time please
+    - what's the time now?
+    - എത്ര മണി ആയി?
+    - സമയം പറയാമോ?
+    - show me the time
+    - current time please
+    - സമയം എത്ര?
+    - എന്റ്റ് മണി?
+
+- intent: help
+  examples: |
+    - help
+    - I need help
+    - can you help me
+    - what can you do
+    - show me what you can do
+    - സഹായം വേണം
+    - എന്തൊക്കെയാണ് നിനക്ക് ചെയ്യാൻ കഴിയുക?
+    - help me please
+    - I'm stuck
+    - how does this work
+    - guide me
+    - സഹായിക്കാമോ?
+    - എങ്ങനെ ഉപയോഗിക്കാം?
+    - need help
+    - can you help me?
+    - show options
+    - help menu
+    - assistance needed
+
+- intent: out_of_scope
+  examples: |
+    - that's not what I want
+    - this is not helpful
+    - I don't need this
+    - wrong topic
+    - not what I asked for
+    - I want to order food
+    - Book a flight
+    - What is the meaning of life?
+    - Can you play music?
+    - Tell me a joke
+    - ഭക്ഷണം ഓർഡർ ചെയ്യണം
+    - പാട്ട് കേൾക്കണം
+    - ടിക്കറ്റ് ബുക്ക് ചെയ്യണം
+    - ഒരു തമാശ പറയൂ
+    - book a hotel
+    - order pizza
+    - play games
+    - show movies
+    - what's your favorite color?
+    - do you have a boyfriend?
+    - where is it
+    - lol why
+    - what do you mean
+    - explain that
+    - tell me more
+    - I don't understand
+    - can you clarify
+    - what are you talking about
+    - എന്താണ് ഇത്
+    - എന്തിനാണ് ഇത്
+    - വിശദീകരിക്കൂ
+    - കൂടുതൽ പറയൂ
+    - മനസ്സിലായില്ല
+    - വ്യക്തമാക്കൂ
+
+- intent: chat
+  examples: |
+    - let's chat
+    - can we talk
+    - I want to chat
+    - chat with me
+    - let's have a conversation
+    - സംസാരിക്കാം
+    - ചാറ്റ് ചെയ്യാം
+    - നമുക്ക് സംസാരിക്കാം
+    - casual talk
+    - informal chat
+
+- intent: answer_question
+  examples: |
+    - The answer is 42.
+    - I think it's correct.
+    - Sure, the answer is indeed that.
+    - It should be 42, right?
+    - ഉത്തരം 42 ആണ്
+    - ശരിയായ ഉത്തരം അതാണ്
+    - അത് തന്നെയാണ് ഉത്തരം
+
+- intent: more_info
+  examples: |
+    - tell me more
+    - I want to know more
+    - give me more information
+    - more details please
+    - explain more
+    - Can you tell me more?
+    - I need additional details.
+    - Please provide further information.
+    - I'd like to know more about that.
+    - കൂടുതൽ വിവരങ്ങൾ തരാമോ?
+    - വിശദമായി പറയൂ
+    - കൂടുതൽ അറിയാൻ ആഗ്രഹിക്കുന്നു
+    - more details please
+
+- intent: next_lesson
+  examples: |
+    - next lesson
+    - what's next
+    - continue to next lesson
+    - move to next lesson
+    - proceed to next lesson
+    - അടുത്ത പാഠം
+    - തുടരാം
+    - അടുത്തത്
+
+- intent: show_progress
+  examples: |
+    - show my progress
+    - how am I doing
+    - check progress
+    - view progress
+    - progress report
+    - 3
+    - number 3
+
+# New intents added for enhanced domain
+- intent: request_revision
+  examples: |
+    - let's revise
+    - review previous lesson
+    - can we go over that again
+    - revision needed
+    - practice previous material
+    - Can we revise?
+    - I want to review previous lessons
+    - Let's do revision
+    - Show me previous words
+    - ആവർത്തിക്കാം
+    - മുമ്പത്തെ പാഠങ്ങൾ വീണ്ടും കാണിക്കൂ
+    - റിവിഷൻ ചെയ്യാം
+    - പഴയ വാക്കുകൾ ഓർമ്മിപ്പിക്കാമോ?
+
+- intent: request_examples
+  examples: |
+    - show me examples
+    - give me examples
+    - can you show some examples
+    - I need examples
+    - examples please
+    - കുറച്ച് ഉദാഹരണങ്ങൾ കാണിക്കാമോ
+    - ഉദാഹരണങ്ങൾ വേണം
+
+- intent: practice_pronunciation
+  examples: |
+    - let me practice pronunciation
+    - I want to practice speaking
+    - help me with pronunciation
+    - pronunciation practice
+    - how do I pronounce this
+    - 7
+    - practice pronunciation
+    - help me pronounce
+    - pronunciation exercise
+    - seventh option
+    - option 7
+    - number 7
+    - ഉച്ചാരണം പരിശീലിക്കാം
+    - എന്റെ ഉച്ചാരണം പരിശോധിക്കാമോ
+    - ഇത് എങ്ങനെ ഉച്ചരിക്കണം
+    - ഉച്ചാരണ പരിശീലനം
+
+- intent: show_more
+  examples: |
+    - show more
+    - display more
+    - I want to see more
+    - can you show more
+    - more options
+    - കൂടുതൽ കാണിക്കൂ
+    - തുടർന്ന് കാണിക്കൂ
+
+- intent: teach_phrase
+  examples: |
+    - teach me a phrase
+    - how do I say this
+    - teach me how to say
+    - help me learn this phrase
+    - translate this phrase
+    - ഒരു വാക്യം പഠിപ്പിക്കൂ
+    - ഒരു പൊതുവായ വാക്യം കാണിക്കൂ
+    - ഉപയോഗപ്രദമായ ഒരു വാക്യം എന്താണ്
+    - പഠിക്കാൻ ഒരു വാക്യം തരൂ
+
+# Quiz answers
+- intent: quiz_answer
+  examples: |
+    - my answer is [A](quiz_answer)
+    - I choose [B](quiz_answer)
+    - [C](quiz_answer)
+    - the answer is [D](quiz_answer)
+    - select [A](quiz_answer)
+    - The answer is [option 1]
+    - I choose [option 2]
+    - My answer is [option 3]
+    - [option 4]
+    - ഉത്തരം [option 1] ആണ്
+    - ഞാൻ [option 2] തിരഞ്ഞെടുക്കുന്നു
+    - [option 3] ആണ് ഉത്തരം
+    - 1
+    - 2
+    - 3
+    - 4
+    - option 1
+    - option 2
+    - option 3
+    - option 4
+    - first option
+    - second option
+    - third option
+    - fourth option
+    - ഒന്നാമത്തെ ഓപ്ഷൻ
+    - രണ്ടാമത്തെ ഓപ്ഷൻ
+    - മൂന്നാമത്തെ ഓപ്ഷൻ
+    - നാലാമത്തെ ഓപ്ഷൻ
+    - ഒന്ന്
+    - രണ്ട്
+    - മൂന്ന്
+    - നാല്
+
+# Rephrasing requests
+- intent: rephrase
+  examples: |
+    - let me try again
+    - can I rephrase that
+    - let me say that differently
+    - I'll try to explain better
+    - വീണ്ടും ശ്രമിക്കട്ടെ
+    - വേറൊരു രീതിയിൽ പറയാം
+    - നന്നായി വിശദീകരിക്കാം
+
+- intent: inform
+  examples: |
+    - [1](menu_option)
+    - [2](menu_option)
+    - [3](menu_option)
+    - [4](menu_option)
+    - [5](menu_option)
+    - [6](menu_option)
+    - [7](menu_option)
+    - [8](menu_option)
+    - option [1](menu_option)
+    - option [2](menu_option)
+    - option [3](menu_option)
+    - option [4](menu_option)
+    - option [5](menu_option)
+    - option [6](menu_option)
+    - option [7](menu_option)
+    - option [8](menu_option)
+    - first option
+    - second option
+    - third option
+    - fourth option
+    - fifth option
+    - sixth option
+    - seventh option
+    - eighth option
+
+# Cultural topic questions
+- intent: ask_cultural_topic
+  examples: |
+    - tell me about Kerala culture
+    - what are some Malayalam traditions
+    - explain Malayali customs
+    - tell me about Onam
+    - what is Vishu
+    - കേരള സംസ്കാരത്തെക്കുറിച്ച് പറയൂ
+    - മലയാള ആചാരങ്ങൾ എന്തെല്ലാം
+    - ഓണത്തെക്കുറിച്ച് പറയൂ
+    - വിഷു എന്താണ്
+
+# Chat with LLM
+- intent: chat_with_llm
+  examples: |
+    - let's chat
+    - can we have a conversation
+    - talk to me
+    - have a chat
+    - സംസാരിക്കാം
+    - ഒരു സംഭാഷണം നടത്താം
+    - ചാറ്റ് ചെയ്യാം
+
+# Cultural information
+- intent: cultural_info
+  examples: |
+    - what's special about Kerala
+    - tell me about Malayali culture
+    - explain Kerala traditions
+    - what makes Kerala unique
+    - കേരളത്തിന്റെ പ്രത്യേകത എന്താണ്
+    - മലയാളി സംസ്കാരം എന്താണ്
+
+# Help feedback
+- intent: did_that_help
+  examples: |
+    - was that helpful
+    - did that answer your question
+    - is that what you needed
+    - did that help you
+    - ഇത് സഹായകരമായോ
+    - ഇത് നിങ്ങളുടെ ചോദ്യത്തിന് ഉത്തരം ആയോ
+
+# Learning encouragement
+- intent: encourage_learning
+  examples: |
+    - I need motivation
+    - encourage me
+    - give me some motivation
+    - help me stay motivated
+    - പ്രചോദനം വേണം
+    - എന്നെ പ്രോത്സാഹിപ്പിക്കൂ
+
+# Fill blank exercises
+- intent: fill_blank
+  examples: |
+    - fill in the blank
+    - complete the sentence
+    - what goes in the blank
+    - ശൂന്യസ്ഥാനം പൂരിപ്പിക്കൂ
+    - വാക്യം പൂർത്തിയാക്കൂ
+
+# Fill blank introduction
+- intent: fill_blank_intro
+  examples: |
+    - explain fill in the blanks
+    - how do fill in the blanks work
+    - what are fill in the blanks
+    - ഇടംപൂരിപ്പിക്കൽ എന്താണ്
+    - ഇടംപൂരിപ്പിക്കൽ എങ്ങനെ ചെയ്യാം
+
+# Time requests
+- intent: get_time
+  examples: |
+    - what time is it
+    - tell me the time
+    - current time
+    - സമയം എത്രയാണ്
+    - ഇപ്പോഴത്തെ സമയം എന്താണ്
+
+# Error handling
+- intent: handle_error
+  examples: |
+    - that's not right
+    - something went wrong
+    - there's an error
+    - I got an error
+    - തെറ്റ് സംഭവിച്ചു
+    - പിശക് ഉണ്ടായി
+
+# Lesson progress
+- intent: lesson_progress
+  examples: |
+    - how am I doing
+    - show my progress
+    - what's my progress
+    - how many lessons completed
+    - എന്റെ പുരോഗതി എന്താണ്
+    - എത്ര പാഠങ്ങൾ പൂർത്തിയാക്കി
+
+# LLM fallback
+- intent: llm_fallback
+  examples: |
+    - I don't understand
+    - can you explain differently
+    - please rephrase
+    - മനസ്സിലായില്ല
+    - വേറൊരു രീതിയിൽ വിശദീകരിക്കാമോ
+
+# Pronunciation feedback
+- intent: pronunciation_feedback
+  examples: |
+    - how's my pronunciation
+    - check my pronunciation
+    - is my pronunciation correct
+    - എന്റെ ഉച്ചാരണം എങ്ങനെയാണ്
+    - ഉച്ചാരണം ശരിയാണോ
+
+# Quiz requests
+- intent: quiz
+  examples: |
+    - give me a quiz
+    - test me
+    - quiz me
+    - ക്വിസ് എടുക്കാം
+    - എന്നെ പരീക്ഷിക്കൂ
+
+# Role play introduction
+- intent: role_play_intro
+  examples: |
+    - explain role play
+    - how does role play work
+    - what is role play
+    - റോള്-പ്ലേ എന്താണ്
+    - റോള്-പ്ലേ എങ്ങനെ ചെയ്യാം
+
+# Language switching
+- intent: switch_language
+  examples: |
+    - change language
+    - switch to English
+    - switch to Malayalam
+    - ഭാഷ മാറ്റൂ
+    - ഇംഗ്ലീഷിലേക്ക് മാറ്റൂ
+    - മലയാളത്തിലേക്ക് മാറ്റൂ
+
+# Time responses
+- intent: time_response
+  examples: |
+    - it's morning
+    - it's afternoon
+    - it's evening
+    - it's night
+    - രാവിലെയാണ്
+    - ഉച്ചയാണ്
+    - വൈകുന്നേരമാണ്
+    - രാത്രിയാണ്
+
+# Translation with LLM
+- intent: translate_with_llm
+  examples: |
+    - translate using AI
+    - use AI to translate
+    - smart translation
+    - എഐ ഉപയോഗിച്ച് വിവർത്തനം ചെയ്യൂ
+    - സ്മാർട്ട് വിവർത്തനം
+
+# Weather responses
+- intent: weather_response
+  examples: |
+    - it's sunny
+    - it's raining
+    - it's cloudy
+    - വെയിൽ കൊള്ളുന്നു
+    - മഴ പെയ്യുന്നു
+    - മേഘാവൃതമാണ്

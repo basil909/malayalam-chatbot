@@ -1,0 +1,70 @@
+#### This file contains tests to evaluate that your bot behaves as expected.
+#### If you want to learn more, please see the docs: https://rasa.com/docs/rasa/testing-your-assistant
+
+version: "3.1"
+
+stories:
+- story: complete lesson flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: start_lesson
+  - action: action_lesson_content
+  - action: utter_ask_practice
+  - intent: affirm
+  - action: action_quiz_vocabulary
+  - intent: quiz_answer
+    entities:
+      - quiz_answer: "1"
+  - action: action_check_quiz_answer
+  - action: utter_quiz_result
+  - action: utter_ask_next_lesson
+  - intent: next_lesson
+  - action: action_lesson_content
+
+- story: translation flow
+  steps:
+  - intent: translate
+    entities:
+      - text_to_translate: "hello"
+      - language: "malayalam"
+  - action: action_translate
+  - intent: translate
+    entities:
+      - text_to_translate: "നമസ്കാരം"
+      - language: "english"
+  - action: action_translate
+
+- story: switch language flow
+  steps:
+  - intent: switch_to_malayalam
+  - action: action_switch_language
+  - slot_was_set:
+      - preferred_language: "malayalam"
+  - action: utter_switch_to_malayalam
+  - intent: switch_to_english
+  - action: action_switch_language
+  - slot_was_set:
+      - preferred_language: "english"
+  - action: utter_switch_to_english
+
+- story: help and cultural info flow
+  steps:
+  - intent: help
+  - action: utter_bot_capabilities
+  - intent: cultural_questions
+    entities:
+      - topic: "festivals"
+  - slot_was_set:
+      - cultural_topic: "festivals"
+  - action: utter_cultural_info
+  - intent: more_info
+  - action: action_provide_cultural_info
+
+- story: error handling flow
+  steps:
+  - intent: out_of_scope
+  - action: action_handle_error
+  - action: utter_default
+  - intent: help
+  - action: utter_bot_capabilities
